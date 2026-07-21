@@ -1,5 +1,5 @@
 import React from 'react';
-import { Text, StyleProp, TextStyle, TextProps } from 'react-native';
+import { Text, StyleSheet, StyleProp, TextStyle, TextProps } from 'react-native';
 import MaskedView from '@react-native-masked-view/masked-view';
 import LinearGradient from 'react-native-linear-gradient';
 import { gradient } from '../theme';
@@ -30,11 +30,16 @@ const GradientText: React.FC<GradientTextProps> = ({
     }
   >
     <LinearGradient colors={colors} start={gradient.start} end={gradient.end}>
-      <Text style={[style, { opacity: 0 }]} {...rest}>
+      <Text style={[style, styles.hidden]} {...rest}>
         {children}
       </Text>
     </LinearGradient>
   </MaskedView>
 );
+
+const styles = StyleSheet.create({
+  // A transparent copy sizes the gradient fill behind the mask.
+  hidden: { opacity: 0 },
+});
 
 export default GradientText;

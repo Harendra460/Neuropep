@@ -26,4 +26,4 @@ const styles = StyleSheet.create({
   empty: { backgroundColor: colors.border },
 });
 
-export default ProgressBar;
+export default React.memo(ProgressBar);

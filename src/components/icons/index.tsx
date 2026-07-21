@@ -94,30 +94,6 @@ export const PlusIcon: React.FC<IconProps> = ({ size, color = colors.textPrimary
   </IconBase>
 );
 
-export const BackIcon: React.FC<IconProps> = ({ size, color = colors.textPrimary, gradient }) => (
-  <IconBase size={size} color={color} useGradient={gradient}>
-    {(p) => <Polyline points="15,5 8,12 15,19" {...stroke(p, 2)} />}
-  </IconBase>
-);
-
-export const BellIcon: React.FC<IconProps> = ({ size, color = colors.textPrimary, gradient }) => (
-  <IconBase size={size} color={color} useGradient={gradient}>
-    {(p) => (<>
-      <Path d="M6 9a6 6 0 1112 0c0 5 2 6 2 6H4s2-1 2-6z" {...stroke(p)} />
-      <Path d="M10 20a2 2 0 004 0" {...stroke(p)} />
-    </>)}
-  </IconBase>
-);
-
-export const BulbIcon: React.FC<IconProps> = ({ size, color = colors.primary, gradient }) => (
-  <IconBase size={size} color={color} useGradient={gradient}>
-    {(p) => (<>
-      <Path d="M9 18h6M10 21h4" {...stroke(p)} />
-      <Path d="M12 3a6 6 0 00-4 10.5c.7.8 1 1.5 1 2.5h6c0-1 .3-1.7 1-2.5A6 6 0 0012 3z" {...stroke(p)} />
-    </>)}
-  </IconBase>
-);
-
 export const SparkleIcon: React.FC<IconProps> = ({ size, color = colors.primary, gradient }) => (
   <IconBase size={size} color={color} useGradient={gradient}>
     {(p) => <Path d="M12 3l1.8 5.4L19 10.2l-5.2 1.8L12 17l-1.8-5L5 10.2l5.2-1.8L12 3z" fill={p} />}
@@ -129,15 +105,6 @@ export const ArrowUpRight: React.FC<IconProps> = ({ size, color = colors.textPri
     {(p) => (<>
       <Line x1="7" y1="17" x2="17" y2="7" {...stroke(p)} />
       <Polyline points="8,7 17,7 17,16" {...stroke(p)} />
-    </>)}
-  </IconBase>
-);
-
-export const LockIcon: React.FC<IconProps> = ({ size, color = colors.textMuted, gradient }) => (
-  <IconBase size={size} color={color} useGradient={gradient}>
-    {(p) => (<>
-      <Rect x="5" y="10" width="14" height="10" rx="2" {...stroke(p)} />
-      <Path d="M8 10V8a4 4 0 018 0v2" {...stroke(p)} />
     </>)}
   </IconBase>
 );
@@ -178,15 +145,6 @@ export const PlantIcon: React.FC<IconProps> = ({ size, color = colors.textPrimar
       <Path d="M12 20v-7" {...stroke(p)} />
       <Path d="M12 13c-3 0-5-2-5-5 3 0 5 2 5 5z" {...stroke(p)} />
       <Path d="M12 11c0-3 2-5 5-5 0 3-2 5-5 5z" {...stroke(p)} />
-    </>)}
-  </IconBase>
-);
-
-export const CheckCircle: React.FC<IconProps> = ({ size, color = colors.primary, gradient }) => (
-  <IconBase size={size} color={color} useGradient={gradient}>
-    {(p) => (<>
-      <Circle cx="12" cy="12" r="9" {...stroke(p)} />
-      <Polyline points="8,12 11,15 16,9" {...stroke(p)} />
     </>)}
   </IconBase>
 );

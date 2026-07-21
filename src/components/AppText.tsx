@@ -49,4 +49,6 @@ const AppText: React.FC<AppTextProps> = ({ variant = 'body', style, children, gr
   );
 };
 
-export default AppText;
+// Memoized: rendered heavily across every screen, almost always with a plain
+// string child and a stable style ref, so it skips re-render when siblings change.
+export default React.memo(AppText);

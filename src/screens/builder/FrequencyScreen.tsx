@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { View, StyleSheet, ScrollView } from 'react-native';
 import { AppText, AiBubble, BuilderScaffold, Chip, Card, GradientView } from '../../components';
 import { frequencies, reminderTimes } from '../../data/mock';
@@ -16,6 +16,16 @@ const FrequencyScreen: React.FC<BuilderScreenProps<'Frequency'>> = ({ navigation
   const [time, setTime] = useState('7:00 PM');
   const [activeDay] = useState(12);
 
+  // Stable per-option handlers so memoized Chips only re-render on selection change.
+  const selectFreq = useMemo(
+    () => Object.fromEntries(frequencies.map((f) => [f, () => setFreq(f)])),
+    [],
+  );
+  const selectTime = useMemo(
+    () => Object.fromEntries(reminderTimes.map((t) => [t, () => setTime(t)])),
+    [],
+  );
+
   return (
     <BuilderScaffold
       step={3}
@@ -31,7 +41,7 @@ const FrequencyScreen: React.FC<BuilderScreenProps<'Frequency'>> = ({ navigation
           <AppText variant="h3">Select frequency</AppText>
           <View style={styles.chipRow}>
             {frequencies.map((f) => (
-              <Chip key={f} label={f} selected={freq === f} onPress={() => setFreq(f)} style={styles.flexChip} />
+              <Chip key={f} label={f} selected={freq === f} onPress={selectFreq[f]} style={styles.flexChip} />
             ))}
           </View>
         </View>
@@ -43,7 +53,7 @@ const FrequencyScreen: React.FC<BuilderScreenProps<'Frequency'>> = ({ navigation
           </View>
           <View style={styles.chipRow}>
             {reminderTimes.map((t) => (
-              <Chip key={t} label={t} selected={time === t} onPress={() => setTime(t)} style={styles.flexChip} />
+              <Chip key={t} label={t} selected={time === t} onPress={selectTime[t]} style={styles.flexChip} />
             ))}
           </View>
         </View>

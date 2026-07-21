@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { View, StyleSheet, ScrollView, TextInput } from 'react-native';
 import {
   AppText, AiBubble, BuilderScaffold, Chip, Stepper,
@@ -14,6 +14,16 @@ const BaselineScreen: React.FC<BuilderScreenProps<'Baseline'>> = ({ navigation }
   const [weight, setWeight] = useState(32);
   const [height, setHeight] = useState(32);
   const [activity, setActivity] = useState('Beginner');
+
+  // Stable per-option handlers so memoized Chips only re-render on selection change.
+  const selectSex = useMemo(
+    () => Object.fromEntries(biologicalSex.map((s) => [s, () => setSex(s)])),
+    [],
+  );
+  const selectActivity = useMemo(
+    () => Object.fromEntries(activityLevels.map((a) => [a, () => setActivity(a)])),
+    [],
+  );
 
   return (
     <BuilderScaffold
@@ -41,7 +51,7 @@ const BaselineScreen: React.FC<BuilderScreenProps<'Baseline'>> = ({ navigation }
           <AppText variant="h3">Your Biological Sex</AppText>
           <View style={styles.chipRow}>
             {biologicalSex.map((s) => (
-              <Chip key={s} label={s} selected={sex === s} onPress={() => setSex(s)} style={styles.flexChip} />
+              <Chip key={s} label={s} selected={sex === s} onPress={selectSex[s]} style={styles.flexChip} />
             ))}
           </View>
         </View>
@@ -54,7 +64,7 @@ const BaselineScreen: React.FC<BuilderScreenProps<'Baseline'>> = ({ navigation }
           <AppText variant="h3">Activity Level</AppText>
           <View style={styles.chipRow}>
             {activityLevels.map((a) => (
-              <Chip key={a} label={a} selected={activity === a} onPress={() => setActivity(a)} style={styles.flexChip} />
+              <Chip key={a} label={a} selected={activity === a} onPress={selectActivity[a]} style={styles.flexChip} />
             ))}
           </View>
         </View>

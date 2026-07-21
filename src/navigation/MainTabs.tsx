@@ -13,9 +13,12 @@ const Tab = createBottomTabNavigator<MainTabParamList>();
 const HomeTab: React.FC<MainTabScreenProps<'Home'>> = (props) =>
   props.route.params?.active ? <HomeActiveScreen {...props} /> : <HomeNewScreen {...props} />;
 
+// Defined once at module scope so React keeps a stable component identity across renders.
+const renderTabBar = (props: React.ComponentProps<typeof BottomTabBar>) => <BottomTabBar {...props} />;
+
 const MainTabs: React.FC = () => (
   <Tab.Navigator
-    tabBar={(props) => <BottomTabBar {...props} />}
+    tabBar={renderTabBar}
     screenOptions={{ headerShown: false }}
   >
     <Tab.Screen name="Home" component={HomeTab} />

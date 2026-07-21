@@ -30,4 +30,6 @@ const DynamicIcon: React.FC<DynamicIconProps> = ({ name, size, color, gradient }
   return <Cmp size={size} color={color} gradient={gradient} />;
 };
 
-export default DynamicIcon;
+// Memoized: props are all primitives, so mapped lists (e.g. quick links) skip
+// re-rendering unaffected icons when the parent screen's state changes.
+export default React.memo(DynamicIcon);

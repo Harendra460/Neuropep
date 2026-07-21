@@ -7,19 +7,20 @@ export interface Goal {
   icon: IconName;
 }
 
-export interface ExperienceLevel {
+// Consumed only within this module to type the exported data below.
+interface ExperienceLevel {
   id: string;
   title: string;
   subtitle: string;
 }
 
-export interface TrackingPriority {
+interface TrackingPriority {
   id: string;
   label: string;
   icon: IconName;
 }
 
-export interface Stat {
+interface Stat {
   value: string;
   label: string;
 }

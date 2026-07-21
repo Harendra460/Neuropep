@@ -44,4 +44,4 @@ const styles = StyleSheet.create({
   },
 });
 
-export default AiBubble;
+export default React.memo(AiBubble);

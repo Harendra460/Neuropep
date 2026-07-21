@@ -40,4 +40,6 @@ const styles = StyleSheet.create({
   labelSelected: { color: colors.primary },
 });
 
-export default Chip;
+// Memoized so that toggling one chip in a group doesn't re-render the others.
+// Effective only when callers pass a stable `onPress` (see the builder screens).
+export default React.memo(Chip);

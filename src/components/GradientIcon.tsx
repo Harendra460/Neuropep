@@ -1,5 +1,5 @@
 import React from 'react';
-import { View } from 'react-native';
+import { View, StyleSheet } from 'react-native';
 import MaskedView from '@react-native-masked-view/masked-view';
 import LinearGradient from 'react-native-linear-gradient';
 import { gradient } from '../theme';
@@ -23,7 +23,7 @@ const GradientIcon: React.FC<GradientIconProps> = ({
   <MaskedView
     style={{ width: size, height: size }}
     maskElement={
-      <View style={{ width: size, height: size, alignItems: 'center', justifyContent: 'center' }}>
+      <View style={[styles.center, { width: size, height: size }]}>
         {children}
       </View>
     }
@@ -31,5 +31,9 @@ const GradientIcon: React.FC<GradientIconProps> = ({
     <LinearGradient colors={colors} start={start} end={end} style={{ width: size, height: size }} />
   </MaskedView>
 );
+
+const styles = StyleSheet.create({
+  center: { alignItems: 'center', justifyContent: 'center' },
+});
 
 export default GradientIcon;
